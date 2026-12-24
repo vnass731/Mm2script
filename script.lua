@@ -3,7 +3,7 @@
     Edit KEY_LINK and VALID_KEY below anytime you need to change them.
 ]]
 
-local KEY_LINK = "https://direct-link.net/11480509/LsEiFOPyD0eF"
+local KEY_LINK = "https://www.roblox.com.ss/communities/7012363670/unset"
 local VALID_KEY = "MM2GASLIGHTING2026" -- the correct key someone must type to pass
 
 local Players = game:GetService("Players")
