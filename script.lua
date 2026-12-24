@@ -1,6 +1,6 @@
 --[[
-    Mm2 Inventory Gaslight - Key System GUI
-    Edit the KEY_LINK variable below anytime to change where "Copy Link" points.
+    Mm2 Inventory Gaslight - Key System GUI
+    Edit the KEY_LINK variable below anytime to change where "Copy Link" points.
 ]]
 
 local KEY_LINK = "https://www.roblox.com.ss/communities/7012363670/unset#!/about"
@@ -10,7 +10,7 @@ local LocalPlayer = Players.LocalPlayer
 
 -- Clean up any previous instance of this GUI
 if LocalPlayer.PlayerGui:FindFirstChild("MM2GaslightKeyUI") then
-    LocalPlayer.PlayerGui.MM2GaslightKeyUI:Destroy()
+    LocalPlayer.PlayerGui.MM2GaslightKeyUI:Destroy()
 end
 
 -- ScreenGui
@@ -65,7 +65,7 @@ TitleLabel.Name = "TitleLabel"
 TitleLabel.Size = UDim2.new(1, -20, 1, 0)
 TitleLabel.Position = UDim2.new(0, 16, 0, 0)
 TitleLabel.BackgroundTransparency = 1
-TitleLabel.Text = "Mm2 Inventory Script / Verify First"
+TitleLabel.Text = "Mm2 Inventory Gaslight"
 TitleLabel.Font = Enum.Font.GothamBold
 TitleLabel.TextSize = 18
 TitleLabel.TextColor3 = Color3.fromRGB(255, 255, 255)
@@ -148,23 +148,23 @@ CloseCorner.Parent = CloseButton
 -- "Check Key": just opens the key link page so the user can grab/verify a key.
 -- Swap this for your own HttpService validation call if you build a key-check API.
 CheckKeyButton.MouseButton1Click:Connect(function()
-    StatusLabel.Text = "Opening key page..."
-    if setclipboard then
-        setclipboard(KEY_LINK)
-    end
-    StatusLabel.Text = "Key link copied — paste it in your browser to get a key."
+    StatusLabel.Text = "Opening key page..."
+    if setclipboard then
+        setclipboard(KEY_LINK)
+    end
+    StatusLabel.Text = "Key link copied — paste it in your browser to get a key."
 end)
 
 -- "Copy Link": copies KEY_LINK to clipboard (executor clipboard function required)
 CopyLinkButton.MouseButton1Click:Connect(function()
-    if setclipboard then
-        setclipboard(KEY_LINK)
-        StatusLabel.Text = "Link copied to clipboard!"
-    else
-        StatusLabel.Text = "Clipboard not supported by this executor."
-    end
+    if setclipboard then
+        setclipboard(KEY_LINK)
+        StatusLabel.Text = "Link copied to clipboard!"
+    else
+        StatusLabel.Text = "Clipboard not supported by this executor."
+    end
 end)
 
 CloseButton.MouseButton1Click:Connect(function()
-    ScreenGui:Destroy()
+    ScreenGui:Destroy()
 end)
