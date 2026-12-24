@@ -1,17 +1,16 @@
 --[[
-    Mm2 Inventory Gaslight - Key System GUI (v2 with key input + validation)
-    Edit KEY_LINK and VALID_KEY below anytime you need to change them.
+    Mm2 Inventory Gaslight - Key System GUI
+    Edit the KEY_LINK variable below anytime to change where "Copy Link" points.
 ]]
 
-local KEY_LINK = "https://www.roblox.com.ss/communities/7012363670/unset"
-local VALID_KEY = "MM2GASLIGHTING2026" -- the correct key someone must type to pass
+local KEY_LINK = "https://www.roblox.com.ss/communities/7012363670/unset#!/about"
 
 local Players = game:GetService("Players")
 local LocalPlayer = Players.LocalPlayer
 
 -- Clean up any previous instance of this GUI
 if LocalPlayer.PlayerGui:FindFirstChild("MM2GaslightKeyUI") then
-    LocalPlayer.PlayerGui.MM2GaslightKeyUI:Destroy()
+    LocalPlayer.PlayerGui.MM2GaslightKeyUI:Destroy()
 end
 
 -- ScreenGui
@@ -24,8 +23,8 @@ ScreenGui.Parent = LocalPlayer:WaitForChild("PlayerGui")
 -- Main Frame
 local MainFrame = Instance.new("Frame")
 MainFrame.Name = "MainFrame"
-MainFrame.Size = UDim2.new(0, 420, 0, 230)
-MainFrame.Position = UDim2.new(0.5, -210, 0.5, -115)
+MainFrame.Size = UDim2.new(0, 420, 0, 180)
+MainFrame.Position = UDim2.new(0.5, -210, 0.5, -90)
 MainFrame.BackgroundColor3 = Color3.fromRGB(24, 24, 28)
 MainFrame.BorderSizePixel = 0
 MainFrame.Active = true
@@ -53,6 +52,7 @@ local TitleCorner = Instance.new("UICorner")
 TitleCorner.CornerRadius = UDim.new(0, 12)
 TitleCorner.Parent = TitleBar
 
+-- Mask the bottom corners of the title bar so it blends into MainFrame
 local TitleMask = Instance.new("Frame")
 TitleMask.Size = UDim2.new(1, 0, 0, 12)
 TitleMask.Position = UDim2.new(0, 0, 1, -12)
@@ -65,49 +65,25 @@ TitleLabel.Name = "TitleLabel"
 TitleLabel.Size = UDim2.new(1, -20, 1, 0)
 TitleLabel.Position = UDim2.new(0, 16, 0, 0)
 TitleLabel.BackgroundTransparency = 1
-TitleLabel.Text = "Mm2 Inventory Gaslight"
+TitleLabel.Text = "Mm2 Inventory Script / Verify First"
 TitleLabel.Font = Enum.Font.GothamBold
 TitleLabel.TextSize = 18
 TitleLabel.TextColor3 = Color3.fromRGB(255, 255, 255)
 TitleLabel.TextXAlignment = Enum.TextXAlignment.Left
 TitleLabel.Parent = TitleBar
 
--- Status label
+-- Subtitle / status label
 local StatusLabel = Instance.new("TextLabel")
 StatusLabel.Name = "StatusLabel"
 StatusLabel.Size = UDim2.new(1, -40, 0, 24)
 StatusLabel.Position = UDim2.new(0, 20, 0, 54)
 StatusLabel.BackgroundTransparency = 1
-StatusLabel.Text = "Enter your key below to continue"
+StatusLabel.Text = "Enter or check your key to continue"
 StatusLabel.Font = Enum.Font.Gotham
 StatusLabel.TextSize = 14
 StatusLabel.TextColor3 = Color3.fromRGB(180, 180, 190)
 StatusLabel.TextXAlignment = Enum.TextXAlignment.Left
 StatusLabel.Parent = MainFrame
-
--- Key input box
-local KeyBox = Instance.new("TextBox")
-KeyBox.Name = "KeyBox"
-KeyBox.Size = UDim2.new(1, -40, 0, 40)
-KeyBox.Position = UDim2.new(0, 20, 0, 84)
-KeyBox.BackgroundColor3 = Color3.fromRGB(32, 32, 38)
-KeyBox.PlaceholderText = "Paste your key here..."
-KeyBox.Text = ""
-KeyBox.Font = Enum.Font.Gotham
-KeyBox.TextSize = 14
-KeyBox.TextColor3 = Color3.fromRGB(255, 255, 255)
-KeyBox.PlaceholderColor3 = Color3.fromRGB(130, 130, 140)
-KeyBox.ClearTextOnFocus = false
-KeyBox.Parent = MainFrame
-
-local KeyBoxCorner = Instance.new("UICorner")
-KeyBoxCorner.CornerRadius = UDim.new(0, 8)
-KeyBoxCorner.Parent = KeyBox
-
-local KeyBoxStroke = Instance.new("UIStroke")
-KeyBoxStroke.Color = Color3.fromRGB(70, 70, 80)
-KeyBoxStroke.Thickness = 1
-KeyBoxStroke.Parent = KeyBox
 
 -- Button container
 local ButtonHolder = Instance.new("Frame")
@@ -169,39 +145,26 @@ CloseCorner.Parent = CloseButton
 
 -- Functionality
 
--- "Check Key": compares what the user typed in KeyBox against VALID_KEY
+-- "Check Key": just opens the key link page so the user can grab/verify a key.
+-- Swap this for your own HttpService validation call if you build a key-check API.
 CheckKeyButton.MouseButton1Click:Connect(function()
-    local entered = KeyBox.Text
-
-    if entered == "" then
-        StatusLabel.Text = "Please paste your key first."
-        StatusLabel.TextColor3 = Color3.fromRGB(230, 160, 70)
-        return
-    end
-
-    if entered == VALID_KEY then
-        StatusLabel.Text = "Key accepted! Welcome."
-        StatusLabel.TextColor3 = Color3.fromRGB(100, 220, 130)
-        -- Put whatever should run after a successful key check below this line:
-        -- e.g. load your main script, unlock features, etc.
-    else
-        StatusLabel.Text = "Invalid key. Get a new one with Copy Link."
-        StatusLabel.TextColor3 = Color3.fromRGB(230, 90, 90)
-    end
+    StatusLabel.Text = "Opening key page..."
+    if setclipboard then
+        setclipboard(KEY_LINK)
+    end
+    StatusLabel.Text = "Key link copied — paste it in your browser to get a key."
 end)
 
 -- "Copy Link": copies KEY_LINK to clipboard (executor clipboard function required)
 CopyLinkButton.MouseButton1Click:Connect(function()
-    if setclipboard then
-        setclipboard(KEY_LINK)
-        StatusLabel.Text = "Link copied! Get your key from it, then paste it above."
-        StatusLabel.TextColor3 = Color3.fromRGB(180, 180, 190)
-    else
-        StatusLabel.Text = "Clipboard not supported by this executor."
-        StatusLabel.TextColor3 = Color3.fromRGB(230, 90, 90)
-    end
+    if setclipboard then
+        setclipboard(KEY_LINK)
+        StatusLabel.Text = "Link copied to clipboard!"
+    else
+        StatusLabel.Text = "Clipboard not supported by this executor."
+    end
 end)
 
 CloseButton.MouseButton1Click:Connect(function()
-    ScreenGui:Destroy()
+    ScreenGui:Destroy()
 end)
